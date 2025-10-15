@@ -1,27 +1,68 @@
-# SportiDashboard
+# 📊 SportiDashboard
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.7.
+Uma aplicação moderna de dashboard desenvolvida em Angular para visualização e análise de dados esportivos com funcionalidades de fiscalização e monitoramento.
 
-## Development server
+## 🚀 Tecnologias Utilizadas
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Angular 17** - Framework principal
+- **TypeScript** - Linguagem de programação
+- **SCSS** - Pré-processador CSS
+- **Tailwind CSS** - Framework CSS utilitário
+- **Angular SSR** - Server-Side Rendering
+- **PostCSS** - Processamento de CSS
 
-## Code scaffolding
+## 📁 Estrutura do Projeto
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── models/          # Modelos de dados (Fiscalização)
+│   │   └── services/        # Serviços principais (Dashboard)
+│   ├── pages/
+│   │   └── home/           # Página principal
+│   │       ├── card/       # Componente de cartões
+│   │       ├── oversight/  # Componente de fiscalização
+│   │       └── pie/        # Componente de gráficos pizza
+│   └── shared/
+│       ├── components/     # Componentes compartilhados
+│       │   ├── sidebar/    # Barra lateral de navegação
+│       │   └── topbar/     # Barra superior
+│       └── services/       # Serviços compartilhados
+└── assets/                 # Recursos estáticos
+```
 
-## Build
+## 🛠️ Instalação e Configuração
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. **Clone o repositório:**
 
-## Running unit tests
+```bash
+git clone [url-do-repositorio]
+cd sporti-teste
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+2. **Instale as dependências:**
 
-## Running end-to-end tests
+```bash
+npm install
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+3. **Execute o projeto:**
 
-## Further help
+```bash
+npm start
+# ou
+ng serve
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+4. **Acesse a aplicação:**
+   Navegue para `http://localhost:4200/`
+
+## 🎨 Design System
+
+O projeto utiliza Tailwind CSS para estilização, proporcionando:
+
+- Design consistente e moderno
+- Responsividade nativa
+- Componentes reutilizáveis
+- Performance otimizada
