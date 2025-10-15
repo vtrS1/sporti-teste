@@ -1,0 +1,26 @@
+.date-picker-custom {
+  min-width: 200px;
+
+  &:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus-within {
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+  }
+}
+
+
+:host {
+  position: relative;
+}
+
+::ng-deep .cdk-overlay-pane {
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  margin-top: 8px !important;
+}

@@ -1,0 +1,112 @@
+<div class="flex h-screen overflow-hidden">
+  <!-- Overlay para mobile -->
+  <div
+    *ngIf="isSidebarOpen"
+    class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+    (click)="closeSidebar()"
+  ></div>
+
+  <!-- SIDEBAR -->
+  <aside
+    class="fixed top-0 left-0 h-screen w-64 bg-slate-800 text-slate-100 flex flex-col justify-between z-50 transform transition-transform duration-300 ease-in-out lg:translate-x-0"
+    [class.translate-x-0]="isSidebarOpen"
+    [class.-translate-x-full]="!isSidebarOpen"
+  >
+    <!-- Cabeçalho -->
+    <div>
+      <div class="flex flex-col items-center pt-8 pb-6">
+        <div class="relative">
+          <img
+            src="assets/avatar.jpeg"
+            alt="Avatar"
+            class="w-20 h-20 rounded-full border-2 border-slate-500 shadow-lg object-cover"
+          />
+          <div
+            class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800"
+          ></div>
+        </div>
+        <div class="text-center mt-4">
+          <h3 class="text-white font-semibold text-lg">João da Silva</h3>
+          <p class="text-slate-400 text-sm">Perfil Fiscal</p>
+        </div>
+      </div>
+      <div class="border-b border-slate-700"></div>
+
+      <!-- Menu -->
+      <nav class="mt-4 px-2 space-y-1">
+        <a
+          routerLink="/home"
+          routerLinkActive="!bg-blue-600 !text-white shadow-lg"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-slate-700 transition-all duration-200"
+          (click)="closeSidebar()"
+        >
+          <span class="material-icons text-slate-300">home</span>
+          <span>Home</span>
+        </a>
+        <a
+          routerLink="/menu1"
+          routerLinkActive="!bg-blue-600 !text-white shadow-lg"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-slate-700 transition-all duration-200"
+          (click)="closeSidebar()"
+        >
+          <span class="material-icons text-slate-300">assignment</span>
+          <span>Menu 1</span>
+        </a>
+        <a
+          routerLink="/menu2"
+          routerLinkActive="!bg-blue-600 !text-white shadow-lg"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-slate-700 transition-all duration-200"
+          (click)="closeSidebar()"
+        >
+          <span class="material-icons text-slate-300">bar_chart</span>
+          <span>Menu 2</span>
+        </a>
+        <a
+          routerLink="/comunicados"
+          routerLinkActive="!bg-blue-600 !text-white shadow-lg"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-slate-700 transition-all duration-200"
+          (click)="closeSidebar()"
+        >
+          <span class="material-icons text-slate-300">campaign</span>
+          <span>Comunicados</span>
+        </a>
+        <a
+          routerLink="/mapas"
+          routerLinkActive="!bg-blue-600 !text-white shadow-lg"
+          class="flex items-center gap-3 px-3 py-2 rounded hover:bg-slate-700 transition-all duration-200"
+          (click)="closeSidebar()"
+        >
+          <span class="material-icons text-slate-300">map</span>
+          <span>Mapas</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="p-4 border-t border-slate-700">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="material-icons text-slate-400 text-sm">settings</span>
+        <p class="text-xs text-slate-400 uppercase">Configurações</p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-3">
+          <span class="material-icons text-slate-400 text-sm">location_on</span>
+          <input type="checkbox" class="rounded" />
+          <span>Compartilhar Local</span>
+        </label>
+        <label class="flex items-center gap-3">
+          <span class="material-icons text-slate-400 text-sm"
+            >notifications</span
+          >
+          <input type="checkbox" class="rounded" />
+          <span>Ativar Notificações</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <div class="flex-1 lg:ml-64 h-screen overflow-y-auto">
+    <ng-content></ng-content>
+  </div>
+</div>

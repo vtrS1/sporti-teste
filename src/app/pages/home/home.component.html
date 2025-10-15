@@ -1,0 +1,106 @@
+<div class="flex h-min-screen flex-col">
+  <div
+    class="flex min-h-[90px] sm:h-[90px] w-full bg-gray-50 border-b p-3 justify-between flex-wrap sm:flex-nowrap"
+  >
+    <div class="flex flex-col justify-center w-full sm:w-auto">
+      <span class="font-normal text-[16px] sm:text-[20px]"
+        >Home - Perfil Fiscal</span
+      >
+      <span class="font-light text-[12px] sm:text-[14px] text-gray-500"
+        >Bem vindo ao sistema de fiscalização do CREF22/ES</span
+      >
+    </div>
+    <div class="flex flex-col items-end gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+      <span class="text-sm sm:text-base"
+        >Você está aqui: <span class="font-bold">Home - Dashboard</span></span
+      >
+      <div
+        class="date-picker-custom flex items-center gap-2 bg-white border border-gray-300 rounded-md px-3 py-2 cursor-pointer hover:border-gray-400 transition-all duration-200 w-fit"
+      >
+        <mat-icon class="text-gray-500 text-base">calendar_today</mat-icon>
+        <span
+          class="text-sm font-medium text-gray-700 select-none whitespace-nowrap"
+        >
+          JAN 1 - SET 30 / 2025
+        </span>
+        <mat-icon class="text-gray-400 text-base">keyboard_arrow_down</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-3 sm:p-6 flex flex-col lg:flex-row gap-6">
+    <div class="w-full lg:w-1/2">
+      <div class="grid grid-cols-2 gap-4">
+        <app-card
+          title="Realizadas"
+          [value]="
+            loadingMetrics ? '...' : formatNumber(dashboardMetrics.realizadas)
+          "
+          icon="bar_chart"
+          bgColor="bg-teal-500"
+          textColor="text-white"
+        ></app-card>
+
+        <app-card
+          title="Agendadas"
+          [value]="
+            loadingMetrics ? '...' : formatNumber(dashboardMetrics.agendadas)
+          "
+          icon="settings"
+          bgColor="bg-gray-400"
+          textColor="text-white"
+        ></app-card>
+
+        <app-card
+          title="Autuações"
+          [value]="
+            loadingMetrics ? '...' : formatNumber(dashboardMetrics.autuacoes)
+          "
+          icon="home"
+          bgColor="bg-gray-600"
+          textColor="text-white"
+        ></app-card>
+
+        <app-card
+          title="Empresas Ativas"
+          [value]="
+            loadingMetrics
+              ? '...'
+              : formatNumber(dashboardMetrics.empresasAtivas)
+          "
+          icon="people"
+          bgColor="bg-blue-600"
+          textColor="text-white"
+        ></app-card>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-1/2">
+      <app-pie [loading]="loadingCharts" [chartData]="chartData"></app-pie>
+    </div>
+  </div>
+
+  <div class="px-3 sm:px-6 flex flex-col lg:flex-row gap-6">
+    <div class="w-full lg:w-1/2">
+      <app-oversight
+        [fiscalizacoes]="ultimasFiscalizacoes"
+        [loading]="loadingUltimasFiscalizacoes"
+        title="Suas últimas fiscalizações"
+        headerColor="bg-green-200"
+        headerTextColor="text-green-800"
+        maxHeight="max-h-[350px] sm:max-h-[480px]"
+      ></app-oversight>
+    </div>
+
+    <div class="w-full lg:w-1/2">
+      <app-oversight
+        [fiscalizacoes]="proximasFiscalizacoes"
+        [loading]="loadingProximasFiscalizacoes"
+        title="Suas próximas fiscalizações"
+        headerColor="bg-blue-200"
+        headerTextColor="text-blue-800"
+        maxHeight="max-h-[350px] sm:max-h-[480px]"
+      ></app-oversight>
+    </div>
+  </div>
+</div>
